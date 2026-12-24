@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101315">
+  <meta name="description" content="AUREL Sing by Aurel Audio — a free Windows vocal recording application with AI-assisted vocal processing.">
+  <title>AUREL Sing | Aurel Audio</title>
+  <style>
+    :root {
+      --bg: #101315;
+      --panel: #191e20;
+      --panel2: #22282a;
+      --gold: #c7a66a;
+      --gold-light: #ead5a7;
+      --text: #f4f0e8;
+      --muted: #b7b4ac;
+      --line: rgba(220, 190, 130, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 50% -20%, rgba(175,130,65,.18), transparent 55%),
+        linear-gradient(180deg, #171b1c, var(--bg) 48%);
+      font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(12,15,16,.82); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:13px; text-decoration:none; }
+    .mark {
+      width:43px; height:43px; border:1px solid var(--gold); border-radius:50%;
+      display:grid; place-items:center; color:var(--gold-light); font-family:Georgia,serif;
+      font-size:22px; box-shadow: inset 0 0 0 4px rgba(199,166,106,.08);
+    }
+    .brand strong { letter-spacing:.18em; font-size:15px; }
+    .brand small { display:block; color:var(--muted); letter-spacing:.22em; font-size:9px; }
+    nav { display:flex; gap:26px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; }
+    nav a:hover { color:var(--gold-light); }
+    .hero { padding:92px 0 76px; text-align:center; }
+    .eyebrow { color:var(--gold); letter-spacing:.28em; text-transform:uppercase; font-size:11px; font-weight:700; }
+    h1 { font-family:Georgia, "Times New Roman", serif; font-weight:500; font-size:clamp(48px,8vw,88px); line-height:1.03; margin:18px 0 12px; letter-spacing:.025em; }
+    h1 span { color:var(--gold-light); }
+    .sub { color:var(--muted); max-width:690px; margin:0 auto; font-size:18px; }
+    .hero-panel {
+      max-width:900px; margin:46px auto 0; padding:34px 28px; border:1px solid var(--line);
+      border-radius:16px; background:linear-gradient(145deg, rgba(91,70,43,.26), rgba(25,30,32,.94) 48%, rgba(8,11,12,.9));
+      box-shadow:0 24px 70px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.06);
+    }
+    .console { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .dial { border:1px solid rgba(220,190,130,.2); border-radius:12px; padding:20px 12px; background:rgba(0,0,0,.22); }
+    .dial .ring { width:68px; height:68px; margin:0 auto 12px; border-radius:50%; border:5px solid #806a48; outline:1px solid rgba(234,213,167,.45); box-shadow:inset 0 0 12px #000, 0 0 18px rgba(199,166,106,.12); position:relative; }
+    .dial .ring:after { content:""; position:absolute; width:3px; height:23px; background:var(--gold-light); top:5px; left:28px; transform:rotate(28deg); transform-origin:bottom; }
+    .dial b { display:block; color:var(--gold-light); letter-spacing:.12em; font-size:11px; }
+    .dial small { color:var(--muted); font-size:10px; }
+    .cta-row { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:32px; }
+    .btn { display:inline-block; padding:13px 24px; border-radius:7px; text-decoration:none; font-weight:700; font-size:14px; letter-spacing:.03em; }
+    .btn.primary { color:#171513; background:linear-gradient(135deg,#eed9a9,#b28b4c); box-shadow:0 8px 25px rgba(199,166,106,.18); }
+    .btn.secondary { border:1px solid var(--line); color:var(--gold-light); }
+    .note { color:#aaa49a; font-size:12px; margin-top:15px; }
+    section { padding:64px 0; border-top:1px solid rgba(220,190,130,.12); }
+    h2 { font-family:Georgia,serif; font-size:36px; font-weight:500; margin:0 0 12px; }
+    .section-intro { color:var(--muted); max-width:680px; margin:0 0 30px; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .feature { padding:23px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(0,0,0,.12)); }
+    .feature .num { color:var(--gold); font-family:Georgia,serif; font-size:25px; }
+    .feature h3 { margin:8px 0 6px; font-size:16px; }
+    .feature p { color:var(--muted); font-size:14px; margin:0; }
+    .download { text-align:center; padding:72px 24px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(130deg,rgba(91,70,43,.22),rgba(25,30,32,.75)); }
+    .download p { color:var(--muted); max-width:600px; margin:12px auto 22px; }
+    .download .btn { opacity:.65; cursor:default; }
+    footer { padding:28px 0 40px; color:#8e8c85; font-size:12px; border-top:1px solid var(--line); }
+    footer .foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media (max-width:700px) {
+      nav { gap:12px; } nav a { font-size:12px; }
+      .hero { padding:66px 0 54px; }
+      .features { grid-template-columns:1fr; }
+      .console { gap:7px; }
+      .dial { padding:15px 5px; }
+      .dial .ring { width:54px; height:54px; }
+      .dial .ring:after { left:21px; height:18px; }
+      .sub { font-size:16px; }
+    }
+    @media (max-width:430px) { nav a:nth-child(2) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Aurel Audio home">
+        <span class="mark">A</span>
+        <span><strong>AUREL AUDIO</strong><small>RECORDING TOOLS</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">Aurel Audio presents</div>
+      <h1>AUREL <span>Sing</span></h1>
+      <p class="sub">Your voice. Your backing track. A polished vocal recording — made simple.</p>
+
+      <div class="hero-panel" aria-label="AUREL Sing interface-inspired illustration">
+        <div class="eyebrow">Hybrid Retro Luxury · Free Edition 1.6.1</div>
+        <div class="console" style="margin-top:25px">
+          <div class="dial"><div class="ring"></div><b>INPUT</b><small>MICROPHONE LEVEL</small></div>
+          <div class="dial"><div class="ring"></div><b>BACKING</b><small>TRACK LEVEL</small></div>
+          <div class="dial"><div class="ring"></div><b>VOCAL</b><small>VOICE LEVEL</small></div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="#download">GET AUREL SING</a>
+        <a class="btn secondary" href="#features">EXPLORE FEATURES</a>
+      </div>
+      <div class="note">Free Windows 64-bit edition · Version 1.6.1</div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="eyebrow">Made for the moment</div>
+        <h2>Recording, without the complication.</h2>
+        <p class="section-intro">AUREL Sing brings the essential vocal-recording workflow into one focused desktop application, with AI-assisted processing to help shape your sound.</p>
+        <div class="features">
+          <article class="feature"><div class="num">01</div><h3>Record your vocals</h3><p>Record your performance directly into the application using your connected microphone.</p></article>
+          <article class="feature"><div class="num">02</div><h3>Sing with a backing track</h3><p>Load a backing track, balance its level, and record your vocal performance alongside it.</p></article>
+          <article class="feature"><div class="num">03</div><h3>AI-assisted vocal sound</h3><p>Use the built-in vocal analysis and automatic processing to help polish your recording.</p></article>
+          <article class="feature"><div class="num">04</div><h3>Automatic mix support</h3><p>Subtle automatic processing helps the vocal sit more naturally with the backing track.</p></article>
+          <article class="feature"><div class="num">05</div><h3>Simple level controls</h3><p>Keep your hands on the three main levels: Input, Backing Level, and Vocal Level.</p></article>
+          <article class="feature"><div class="num">06</div><h3>Export your mix</h3><p>Export your finished vocal-and-backing mix when your recording is ready.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download">
+          <div class="eyebrow">Free edition · Windows</div>
+          <h2>Make room for your voice.</h2>
+          <p>AUREL Sing 1.6.1 is being prepared for public download. The installer link will appear here as soon as the release package is published.</p>
+          <span class="btn primary" aria-disabled="true">DOWNLOAD COMING SOON</span>
+          <div class="note">Windows 64-bit installer · Aurel Audio</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="eyebrow">About Aurel Audio</div>
+        <h2>Tools made for creators.</h2>
+        <p class="section-intro">Aurel Audio is an independent audio-software project focused on practical, accessible tools for recording and creating. AUREL Sing Free Edition is offered at no cost.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 Aurel Audio. AUREL Sing is an Aurel Audio product.</span>
+      <span>Free Edition 1.6.1 · Windows 64-bit</span>
+    </div>
+  </footer>
+</body>
+</html>
